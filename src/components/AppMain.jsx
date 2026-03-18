@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
+import axios from "axios"
 
 export default function AppMain() {
-    const endpoint="https://67c5b4f3351c081993fb1ab6.mockapi.io/api/posts"
+    
 
     const [formData, setFormData]=useState({
         author:"",
@@ -15,12 +16,17 @@ export default function AppMain() {
         setFormData({...formData, [e.target.name]:type})
     }
 
-    function handleSubmit(e){
+    async function handleSubmit(e){
         e.preventDefault()
         alert("Inviato")
 
     }
     
+    axios({
+  method: "post",
+  url: "https://67c5b4f3351c081993fb1ab6.mockapi.io/api/posts",
+  data:formData
+});
     
 
     return (
