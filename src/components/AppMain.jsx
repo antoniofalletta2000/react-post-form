@@ -1,9 +1,54 @@
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 
-export default function AppMain(){
-    return(
+export default function AppMain() {
+    const endpoint="https://67c5b4f3351c081993fb1ab6.mockapi.io/api/posts"
+
+    const [formData, setFormData]=useState({
+        author:"",
+        title:"",
+        body:"",
+        public:false
+    })
+
+    function handleInputChange(e){
+        const type= e.target.type==="checkbox"? e.target.checked : e.target.value; 
+        setFormData({...formData, [e.target.name]:type})
+    }
+
+    
+    
+
+    return (
         <>
-        <h1>Ciao</h1>
+            <div className="container">
+                <form className="p-5 d-flex flex-column gap-3">
+
+                    <div class="form-group">
+                        <label >Author</label>
+                        <input type="text" className="form-control" placeholder="Type author name" name="author" value={formData.author} onChange={handleInputChange}/>
+                    </div>
+
+                    <div className="form-group">
+                        <label>Title</label>
+                        <input type="text" className="form-control" placeholder="Title" name="title" value={formData.title} onChange={handleInputChange} />
+                    </div>
+
+                    <div>
+                        <span>Body</span>
+                        <textarea className="form-control" name="body" value={formData.body} onChange={handleInputChange} ></textarea>
+                    </div>
+
+                    <div className="form-group form-check">
+                        <label className="form-check-label" >Public</label>
+                        <input type="checkbox" className="form-check-input" checked={formData.public} onChange={handleInputChange}/>
+                    </div>
+                    <div>
+                        <button type="submit" className="btn btn-primary">Submit</button>
+                    </div>
+                    
+                </form>
+            </div>
+
         </>
     )
 }
