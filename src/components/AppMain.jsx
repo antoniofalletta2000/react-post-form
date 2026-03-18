@@ -15,12 +15,17 @@ export default function AppMain() {
         setFormData({...formData, [e.target.name]:type})
     }
 
+    function handleSubmit(e){
+        e.preventDefault()
+        alert("Inviato")
+
+    }
     
     
 
     return (
         <>
-            <div className="container">
+            <div className="container" onSubmit={handleSubmit}>
                 <form className="p-5 d-flex flex-column gap-3">
 
                     <div class="form-group">
@@ -40,7 +45,7 @@ export default function AppMain() {
 
                     <div className="form-group form-check">
                         <label className="form-check-label" >Public</label>
-                        <input type="checkbox" className="form-check-input" checked={formData.public} onChange={handleInputChange}/>
+                        <input type="checkbox" className="form-check-input" name="public" checked={formData.public} onChange={handleInputChange}/>
                     </div>
                     <div>
                         <button type="submit" className="btn btn-primary">Submit</button>
